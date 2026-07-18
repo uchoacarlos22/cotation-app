@@ -1,46 +1,67 @@
-# Getting Started with Create React App
+# Cotation-App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Sobre o Projeto
 
-## Available Scripts
+O Cotation-App é uma aplicação web desenvolvida para monitorar cotações de criptomoedas em tempo real, utilizando a API da Binance. O objetivo principal é fornecer aos usuários uma ferramenta interativa para selecionar ativos e visualizar suas informações de preço atualizadas, incluindo o último preço, melhor oferta de compra (bid), melhor oferta de venda (ask) e a variação percentual. A aplicação demonstra o uso de WebSockets para comunicação em tempo real e a gestão de estado global com React Context.
 
-In the project directory, you can run:
+## Funcionalidades
 
-### `npm start`
+*   **Seleção de Símbolos:** Os usuários podem buscar e selecionar pares de negociação (símbolos) disponíveis na Binance.
+*   **Monitoramento em Tempo Real:** Exibição de cotações de criptomoedas em tempo real através de WebSockets.
+*   **Informações Detalhadas:** Para cada símbolo selecionado, são apresentados o último preço, o melhor preço de compra (bid), o melhor preço de venda (ask) e a variação percentual.
+*   **Lista de Observação Personalizável:** Capacidade de adicionar e remover símbolos da lista de monitoramento.
+*   **Interface Intuitiva:** Desenvolvido com Material-UI para uma experiência de usuário moderna e responsiva.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Tecnologias Utilizadas
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+O projeto foi construído com as seguintes tecnologias:
 
-### `npm test`
+*   **React:** Biblioteca JavaScript para construção de interfaces de usuário.
+*   **TypeScript:** Superset do JavaScript que adiciona tipagem estática, melhorando a robustez e manutenibilidade do código.
+*   **Material-UI (MUI):** Biblioteca de componentes React que implementa o Material Design do Google, utilizada para estilização e componentes de UI.
+*   **Axios:** Cliente HTTP baseado em Promises para fazer requisições à API da Binance.
+*   **WebSockets:** Protocolo de comunicação que permite uma conexão persistente entre cliente e servidor para troca de dados em tempo real.
+*   **React Context API:** Utilizada para gerenciar o estado global da lista de símbolos selecionados.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Como Rodar o Projeto
 
-### `npm run build`
+Para configurar e executar o Cotation-App em seu ambiente de desenvolvimento, siga os passos abaixo:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Pré-requisitos
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+*   Node.js e npm (ou Yarn) instalados.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Instalação e Execução
 
-### `npm run eject`
+1.  Clone o repositório do projeto:
+    ```bash
+    git clone [URL_DO_REPOSITORIO]
+    cd cotation-app
+    ```
+2.  Instale as dependências:
+    ```bash
+    npm install
+    # ou yarn install
+    ```
+3.  Inicie o aplicativo:
+    ```bash
+    npm start
+    # ou yarn start
+    ```
+    O aplicativo será iniciado em `http://localhost:3000` (ou outra porta disponível).
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+## Estrutura do Projeto
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+*   `src/App.tsx`: Componente principal da aplicação, responsável por orquestrar os outros componentes e o provedor de contexto.
+*   `src/components/SymbolSelector.tsx`: Componente para buscar e selecionar os símbolos de criptomoedas disponíveis na Binance.
+*   `src/components/PriceList.tsx`: Componente que exibe a lista de cotações em tempo real para os símbolos selecionados.
+*   `src/contexts/SymbolsContext.tsx`: Contexto React para gerenciar o estado global dos símbolos que estão sendo monitorados.
+*   `src/hooks/useWebSocket.ts`: Hook personalizado para gerenciar a conexão WebSocket e o recebimento de mensagens.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+## Referências
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+*   [Binance API Documentation](https://binance-docs.github.io/apidocs/spot/en/#websocket-market-streams)
+*   [React Documentation](https://react.dev/)
+*   [Material-UI Documentation](https://mui.com/)
 
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+---
